@@ -1,0 +1,307 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "17N5Occ3HDVyHi0FJgXEKUh7y-EsaG0jZBFQ1DaZAxXw",
+          "mode": "list",
+          "cachedResultName": "Social Media Workflow",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17N5Occ3HDVyHi0FJgXEKUh7y-EsaG0jZBFQ1DaZAxXw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17N5Occ3HDVyHi0FJgXEKUh7y-EsaG0jZBFQ1DaZAxXw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d9601bc8-d315-4236-8946-bfbb03f318ce",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "IvocT3ME8T38bEe6",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=System: \"You are a social media strategist with expertise in content adaptation\"\nUser: \"Analyze this article and create a summary that :\n1.Captures the 3 most important insights\n2.Includes any actionable advice or tips\n3.Maintain the original tone and perspective\n4.Highlights implications for the target audience\n5.Stays under 200 words for social media adaption\n\nArticle:{{ $json.ArticleLinks }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6e6a535a-521e-4a08-b165-80c0462d8c7e",
+      "name": "Summarize Article"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        176
+      ],
+      "id": "bd734c26-0a97-4100-af2c-425bb7cfa5a8",
+      "name": "Open Ai Model-Article",
+      "credentials": {
+        "openAiApi": {
+          "id": "sSQBXbgsZYh4S0Dd",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        64
+      ],
+      "id": "dc5c776b-cb7b-464c-84de-63f38c7a28ab",
+      "name": "Open Ai Model-Article1",
+      "credentials": {
+        "openAiApi": {
+          "id": "sSQBXbgsZYh4S0Dd",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Assume the role of an industry expert and draft a LinkedIn post discussing key points\nfrom a news article relevant to artificial intelligence .The post should provide insightful\nanalysis, connect with current industry trends, encourage professional engagement\nor discussion .Highlight any notable implications for the industry. Since LinkedIn\nsupports detailed posts, ensure it is informative and structured. Include a professional\ncall to action. Here's a summary of the article:  {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        576,
+        -112
+      ],
+      "id": "bbd33609-3e4c-4b42-a713-aac6f93cb529",
+      "name": "LinkedIn LLM chain Node"
+    },
+    {
+      "parameters": {
+        "person": "ZDZ7m9i8Zh",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.linkedIn",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -96
+      ],
+      "id": "20a565e7-513e-467b-9a15-77cf7adedaa7",
+      "name": "Post to LinkedIn",
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "L3tm9FfyEcPDKgLQ",
+          "name": "LinkedIn account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        448
+      ],
+      "id": "eee89a2c-df3b-4f23-be44-b8086f03a3df",
+      "name": "Open Ai Model-Article2",
+      "credentials": {
+        "openAiApi": {
+          "id": "sSQBXbgsZYh4S0Dd",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Draft an X post as an AI industry expert analyzing a key news article. The post should:\nDeliver sharp insights on the article's main points\nConnect to current AI trends\nSpark discussion with a thought-provoking question\nBe punchy and engaging\nEnd with a clear call to action\nLength: With in 30 words\n\nFocus: What matters most to the AI community. Make every word count.\nArticle summary:{{$json.text}}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        544,
+        240
+      ],
+      "id": "01adc0b9-cbdd-4eb9-813b-2b3529e7f9ba",
+      "name": "OpenAi-Model-X Summarizer"
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.twitter",
+      "typeVersion": 2,
+      "position": [
+        896,
+        240
+      ],
+      "id": "4e188215-04cd-4f65-bd57-96c62956c189",
+      "name": "Post to X(Twitter)",
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "si0S2JcQC3G5YVJh",
+          "name": "X account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Summarize Article",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Ai Model-Article": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Summarize Article",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize Article": {
+      "main": [
+        [
+          {
+            "node": "LinkedIn LLM chain Node",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAi-Model-X Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open Ai Model-Article1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LinkedIn LLM chain Node",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LinkedIn LLM chain Node": {
+      "main": [
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to LinkedIn": {
+      "main": [
+        []
+      ]
+    },
+    "Open Ai Model-Article2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OpenAi-Model-X Summarizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAi-Model-X Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Post to X(Twitter)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "53152d17-20c1-4899-89fa-13c1504d60d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "050201e6efb638718b8277234a8cdc45b7d567bb85a5dc2134875c76e76529f3"
+  },
+  "id": "07NXM0XUBA4qJoNz",
+  "tags": []
+}
